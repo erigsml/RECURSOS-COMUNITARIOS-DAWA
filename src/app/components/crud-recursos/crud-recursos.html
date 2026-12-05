@@ -1,3 +1,42 @@
 <div class="container py-4">
   <h2 class="titulo-seccion">Gestión de recursos</h2>
+
+  <app-buscador placeholder="Buscar recurso por nombre..." (buscar)="search($event)" />
+
+  @if (recursos().length === 0) {
+    <p class="text-muted">No hay recursos para mostrar.</p>
+  } @else {
+    <div class="table-responsive">
+      <table class="table table-hover align-middle tabla-crud">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Tipo</th>
+            <th>Ubicación</th>
+            <th>Capacidad</th>
+            <th>Garantía</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (recurso of recursos(); track recurso.id) {
+            <tr>
+              <td>{{ recurso.nombre }}</td>
+              <td>{{ recurso.tipo }}</td>
+              <td>{{ recurso.ubicacion }}</td>
+              <td>{{ recurso.capacidad }}</td>
+              <td>{{ recurso.requiereGarantia ? 'Sí' : 'No' }}</td>
+              <td>
+                @if (recurso.disponible) {
+                  <span class="badge text-bg-success">Disponible</span>
+                } @else {
+                  <span class="badge text-bg-secondary">No disponible</span>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
 </div>
