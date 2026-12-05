@@ -1,0 +1,48 @@
+<div class="container py-4">
+  <div class="text-center mb-4">
+    <h1 class="titulo-seccion">Gestión de Recursos Comunitarios</h1>
+    <p class="text-muted">
+      Consulta la disponibilidad de las instalaciones y herramientas de la urbanización, resérvalas y revisa su historial de uso.
+    </p>
+  </div>
+
+  <app-alerta tipo="danger" [mensaje]="error()" (cerrar)="error.set('')" />
+
+  <div class="resumen">
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-title><i class="fa-solid fa-building me-2"></i>Recursos</mat-card-title>
+        <mat-card-subtitle>{{ totales().disponibles }} disponibles</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content><p class="numero">{{ totales().recursos }}</p></mat-card-content>
+      <mat-card-actions><a matButton routerLink="/recursos/catalogo">Ver catálogo</a></mat-card-actions>
+    </mat-card>
+
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-title><i class="fa-solid fa-calendar-check me-2"></i>Reservas</mat-card-title>
+        <mat-card-subtitle>Registradas</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content><p class="numero">{{ totales().reservas }}</p></mat-card-content>
+      <mat-card-actions><a matButton routerLink="/reservas">Gestionar</a></mat-card-actions>
+    </mat-card>
+
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-title><i class="fa-solid fa-users me-2"></i>Vecinos</mat-card-title>
+        <mat-card-subtitle>Registrados</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content><p class="numero">{{ totales().vecinos }}</p></mat-card-content>
+      <mat-card-actions><a matButton routerLink="/vecinos">Gestionar</a></mat-card-actions>
+    </mat-card>
+
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-title><i class="fa-solid fa-screwdriver-wrench me-2"></i>Mantenimientos</mat-card-title>
+        <mat-card-subtitle>Registrados</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content><p class="numero">{{ totales().mantenimientos }}</p></mat-card-content>
+      <mat-card-actions><a matButton routerLink="/mantenimientos">Gestionar</a></mat-card-actions>
+    </mat-card>
+  </div>
+</div>

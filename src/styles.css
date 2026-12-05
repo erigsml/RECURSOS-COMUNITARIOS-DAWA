@@ -1,0 +1,55 @@
+:root {
+  --color-primario: #0e6b73;
+  --color-primario-claro: #e3f2f3;
+  --color-acento: #f28c28;
+  --color-texto-suave: #6c757d;
+  --radio: 12px;
+  --espacio: 16px;
+
+  --bs-primary: #0e6b73;
+  --bs-primary-rgb: 14, 107, 115;
+  --bs-link-color: #0e6b73;
+  --bs-link-hover-color: #0a4f55;
+}
+
+body {
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--color-primario);
+  --bs-btn-border-color: var(--color-primario);
+  --bs-btn-hover-bg: #0a4f55;
+  --bs-btn-hover-border-color: #0a4f55;
+  --bs-btn-active-bg: #0a4f55;
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--color-primario);
+  --bs-btn-border-color: var(--color-primario);
+  --bs-btn-hover-bg: var(--color-primario);
+  --bs-btn-hover-border-color: var(--color-primario);
+}
+
+.titulo-seccion {
+  color: var(--color-primario);
+  font-weight: 500;
+  margin-bottom: var(--espacio);
+}
+
+.tabla-crud thead th {
+  background-color: var(--color-primario);
+  color: #fff;
+}
+
+.error-campo {
+  color: #dc3545;
+  font-size: 0.85rem;
+}
+
+.navbar .nav-link.active,
+.dropdown-item.active {
+  font-weight: 500;
+}
+.dropdown-item.active {
+  background-color: var(--color-primario);
+}

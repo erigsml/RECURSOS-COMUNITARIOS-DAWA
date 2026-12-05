@@ -1,0 +1,6 @@
+@if (mensaje()) {
+  <div class="alert alert-{{ tipo() }} d-flex align-items-center justify-content-between" role="alert">
+    <span><i class="fa-solid {{ icono() }} me-2"></i>{{ mensaje() }}</span>
+    <button type="button" class="btn-close" aria-label="Cerrar" (click)="cerrar.emit()"></button>
+  </div>
+}

@@ -1,0 +1,335 @@
+{
+  "recursos": [
+    {
+      "id": "1",
+      "nombre": "Salón comunal principal",
+      "tipo": "Instalación",
+      "ubicacion": "Manzana 1, junto a la garita",
+      "capacidad": 80,
+      "requiereGarantia": true,
+      "disponible": true,
+      "descripcion": "Salón con sillas, mesas y baños para eventos familiares y reuniones."
+    },
+    {
+      "id": "2",
+      "nombre": "Cancha de fútbol sintética",
+      "tipo": "Instalación",
+      "ubicacion": "Área deportiva norte",
+      "capacidad": 22,
+      "requiereGarantia": false,
+      "disponible": true,
+      "descripcion": "Cancha con iluminación nocturna, uso máximo de 2 horas por reserva."
+    },
+    {
+      "id": "3",
+      "nombre": "Cancha de uso múltiple",
+      "tipo": "Instalación",
+      "ubicacion": "Área deportiva sur",
+      "capacidad": 20,
+      "requiereGarantia": false,
+      "disponible": true,
+      "descripcion": "Para básquet y vóley; incluye aros y red."
+    },
+    {
+      "id": "4",
+      "nombre": "Área BBQ",
+      "tipo": "Instalación",
+      "ubicacion": "Junto a la piscina",
+      "capacidad": 30,
+      "requiereGarantia": true,
+      "disponible": true,
+      "descripcion": "Parrilla a carbón, mesón y 4 mesas de madera."
+    },
+    {
+      "id": "5",
+      "nombre": "Sala de reuniones",
+      "tipo": "Instalación",
+      "ubicacion": "Casa club, planta alta",
+      "capacidad": 15,
+      "requiereGarantia": false,
+      "disponible": false,
+      "descripcion": "Sala con proyector. Cerrada por daño en el aire acondicionado."
+    },
+    {
+      "id": "6",
+      "nombre": "Podadora a gasolina",
+      "tipo": "Herramienta",
+      "ubicacion": "Bodega comunal",
+      "capacidad": 1,
+      "requiereGarantia": true,
+      "disponible": true,
+      "descripcion": "Podadora para césped; se entrega con el tanque lleno."
+    },
+    {
+      "id": "7",
+      "nombre": "Escalera de aluminio 6 m",
+      "tipo": "Herramienta",
+      "ubicacion": "Bodega comunal",
+      "capacidad": 1,
+      "requiereGarantia": false,
+      "disponible": true,
+      "descripcion": "Escalera extensible para trabajos en altura."
+    },
+    {
+      "id": "8",
+      "nombre": "Mesas plegables",
+      "tipo": "Herramienta",
+      "ubicacion": "Bodega comunal",
+      "capacidad": 10,
+      "requiereGarantia": true,
+      "disponible": true,
+      "descripcion": "Juego de 10 mesas plegables para eventos."
+    },
+    {
+      "id": "9",
+      "nombre": "Sillas plásticas",
+      "tipo": "Herramienta",
+      "ubicacion": "Bodega comunal",
+      "capacidad": 50,
+      "requiereGarantia": false,
+      "disponible": true,
+      "descripcion": "Lote de 50 sillas blancas apilables."
+    },
+    {
+      "id": "10",
+      "nombre": "Hidrolavadora",
+      "tipo": "Herramienta",
+      "ubicacion": "Bodega comunal",
+      "capacidad": 1,
+      "requiereGarantia": true,
+      "disponible": false,
+      "descripcion": "En reparación: falla en la manguera de presión."
+    }
+  ],
+  "vecinos": [
+    {
+      "id": "1",
+      "nombres": "María Fernanda Torres",
+      "cedula": "0923456781",
+      "manzana": "1",
+      "villa": "12",
+      "telefono": "0987654321",
+      "email": "maria.torres@correo.com",
+      "activo": true
+    },
+    {
+      "id": "2",
+      "nombres": "Carlos Andrés Mendoza",
+      "cedula": "0912345678",
+      "manzana": "1",
+      "villa": "5",
+      "telefono": "0991234567",
+      "email": "carlos.mendoza@correo.com",
+      "activo": true
+    },
+    {
+      "id": "3",
+      "nombres": "Lucía Beatriz Zambrano",
+      "cedula": "0934567812",
+      "manzana": "2",
+      "villa": "3",
+      "telefono": "0978123456",
+      "email": "lucia.zambrano@correo.com",
+      "activo": true
+    },
+    {
+      "id": "4",
+      "nombres": "José Luis Cedeño",
+      "cedula": "0945678123",
+      "manzana": "2",
+      "villa": "18",
+      "telefono": "0965432178",
+      "email": "jose.cedeño@correo.com",
+      "activo": true
+    },
+    {
+      "id": "5",
+      "nombres": "Andrea Paola Vera",
+      "cedula": "0956781234",
+      "manzana": "3",
+      "villa": "7",
+      "telefono": "0954321876",
+      "email": "andrea.vera@correo.com",
+      "activo": true
+    },
+    {
+      "id": "6",
+      "nombres": "Jorge Enrique Macías",
+      "cedula": "0967812345",
+      "manzana": "3",
+      "villa": "21",
+      "telefono": "0943218765",
+      "email": "jorge.macias@correo.com",
+      "activo": false
+    },
+    {
+      "id": "7",
+      "nombres": "Gabriela Alejandra Ponce",
+      "cedula": "0978123456",
+      "manzana": "4",
+      "villa": "9",
+      "telefono": "0932187654",
+      "email": "gabriela.ponce@correo.com",
+      "activo": true
+    },
+    {
+      "id": "8",
+      "nombres": "Luis Fernando Alvarado",
+      "cedula": "0989234567",
+      "manzana": "4",
+      "villa": "14",
+      "telefono": "0921876543",
+      "email": "luis.alvarado@correo.com",
+      "activo": true
+    }
+  ],
+  "reservas": [
+    {
+      "id": "1",
+      "recursoId": "1",
+      "vecinoId": "1",
+      "fecha": "2026-11-14",
+      "horaInicio": "14:00",
+      "horaFin": "20:00",
+      "motivo": "Cumpleaños familiar",
+      "estado": "Finalizada"
+    },
+    {
+      "id": "2",
+      "recursoId": "2",
+      "vecinoId": "2",
+      "fecha": "2026-11-15",
+      "horaInicio": "18:00",
+      "horaFin": "20:00",
+      "motivo": "Partido entre amigos",
+      "estado": "Finalizada"
+    },
+    {
+      "id": "3",
+      "recursoId": "6",
+      "vecinoId": "4",
+      "fecha": "2026-11-20",
+      "horaInicio": "08:00",
+      "horaFin": "12:00",
+      "motivo": "Corte de césped del jardín",
+      "estado": "Finalizada"
+    },
+    {
+      "id": "4",
+      "recursoId": "4",
+      "vecinoId": "3",
+      "fecha": "2026-11-22",
+      "horaInicio": "12:00",
+      "horaFin": "17:00",
+      "motivo": "Parrillada de fin de mes",
+      "estado": "Finalizada"
+    },
+    {
+      "id": "5",
+      "recursoId": "8",
+      "vecinoId": "5",
+      "fecha": "2026-11-28",
+      "horaInicio": "09:00",
+      "horaFin": "18:00",
+      "motivo": "Bautizo",
+      "estado": "Finalizada"
+    },
+    {
+      "id": "6",
+      "recursoId": "3",
+      "vecinoId": "7",
+      "fecha": "2026-11-29",
+      "horaInicio": "16:00",
+      "horaFin": "18:00",
+      "motivo": "Entrenamiento de vóley",
+      "estado": "Cancelada"
+    },
+    {
+      "id": "7",
+      "recursoId": "1",
+      "vecinoId": "8",
+      "fecha": "2026-12-12",
+      "horaInicio": "15:00",
+      "horaFin": "22:00",
+      "motivo": "Fiesta navideña de la manzana 4",
+      "estado": "Aprobada"
+    },
+    {
+      "id": "8",
+      "recursoId": "2",
+      "vecinoId": "1",
+      "fecha": "2026-12-13",
+      "horaInicio": "19:00",
+      "horaFin": "21:00",
+      "motivo": "Campeonato interno",
+      "estado": "Aprobada"
+    },
+    {
+      "id": "9",
+      "recursoId": "9",
+      "vecinoId": "3",
+      "fecha": "2026-12-20",
+      "horaInicio": "10:00",
+      "horaFin": "20:00",
+      "motivo": "Reunión familiar",
+      "estado": "Pendiente"
+    },
+    {
+      "id": "10",
+      "recursoId": "4",
+      "vecinoId": "2",
+      "fecha": "2026-12-24",
+      "horaInicio": "13:00",
+      "horaFin": "18:00",
+      "motivo": "Cena navideña",
+      "estado": "Pendiente"
+    }
+  ],
+  "mantenimientos": [
+    {
+      "id": "1",
+      "recursoId": "5",
+      "fecha": "2026-11-25",
+      "tipo": "Correctivo",
+      "descripcion": "Cambio del compresor del aire acondicionado",
+      "costo": 350.0,
+      "resuelto": false
+    },
+    {
+      "id": "2",
+      "recursoId": "10",
+      "fecha": "2026-11-30",
+      "tipo": "Correctivo",
+      "descripcion": "Reemplazo de manguera de alta presión",
+      "costo": 45.5,
+      "resuelto": false
+    },
+    {
+      "id": "3",
+      "recursoId": "2",
+      "fecha": "2026-10-10",
+      "tipo": "Preventivo",
+      "descripcion": "Revisión de luminarias y redes",
+      "costo": 80.0,
+      "resuelto": true
+    },
+    {
+      "id": "4",
+      "recursoId": "6",
+      "fecha": "2026-10-28",
+      "tipo": "Preventivo",
+      "descripcion": "Cambio de aceite y afilado de cuchilla",
+      "costo": 25.0,
+      "resuelto": true
+    },
+    {
+      "id": "5",
+      "recursoId": "1",
+      "fecha": "2026-09-15",
+      "tipo": "Preventivo",
+      "descripcion": "Pintura de paredes y limpieza de baños",
+      "costo": 220.0,
+      "resuelto": true
+    }
+  ]
+}
