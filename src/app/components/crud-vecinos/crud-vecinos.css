@@ -1,0 +1,12 @@
+/* Iniciales del vecino en la tabla (colores globales de styles.css) */
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--color-primario-claro);
+  color: var(--color-primario);
+  font-weight: 500;
+  flex-shrink: 0;
+}

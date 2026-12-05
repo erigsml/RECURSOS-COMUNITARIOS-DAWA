@@ -1,3 +1,64 @@
 <div class="container py-4">
-  <h2 class="titulo-seccion">Vecinos</h2>
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+    <div>
+      <h2 class="titulo-seccion mb-1">Gestión de vecinos</h2>
+      <p class="text-muted mb-0">Registra y administra la información de los residentes de la comunidad.</p>
+    </div>
+  </div>
+
+  <app-alerta [tipo]="tipoMensaje()" [mensaje]="mensaje()" (cerrar)="mensaje.set('')" />
+
+  <app-buscador placeholder="Buscar por cédula, nombre, teléfono o correo..." (buscar)="search($event)" />
+
+  <p class="text-muted small mb-2">{{ vecinosFiltrados().length }} de {{ vecinos().length }} vecino(s)</p>
+
+  @if (cargando()) {
+    <div class="text-center text-muted py-5">
+      <div class="spinner-border text-primary mb-2" role="status"></div>
+      <div>Cargando vecinos...</div>
+    </div>
+  } @else if (vecinosFiltrados().length === 0) {
+    <div class="text-center text-muted py-5">
+      <i class="fa-solid fa-users-slash fa-2x mb-2"></i>
+      <div class="fw-medium">{{ filtro() ? 'No se encontraron vecinos' : 'Todavía no hay vecinos registrados' }}</div>
+      <small>{{ filtro() ? 'Pruebe con otro nombre o número de cédula.' : 'Agregue el primer residente para comenzar el directorio.' }}</small>
+    </div>
+  } @else {
+    <div class="table-responsive">
+      <table class="table table-hover align-middle tabla-crud">
+        <thead>
+          <tr>
+            <th>Vecino</th>
+            <th>Cédula</th>
+            <th>Contacto</th>
+            <th>Dirección</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (vecino of vecinosFiltrados(); track vecino.id) {
+            <tr>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <span class="avatar">{{ vecino.nombres.charAt(0) }}</span>
+                  <strong>{{ vecino.nombres }}</strong>
+                </div>
+              </td>
+              <td>{{ vecino.cedula }}</td>
+              <td>
+                {{ vecino.telefono }}
+                <small class="d-block text-muted">{{ vecino.email }}</small>
+              </td>
+              <td>Mz. {{ vecino.manzana }}, villa {{ vecino.villa }}</td>
+              <td>
+                <span class="badge" [class.text-bg-success]="vecino.activo" [class.text-bg-secondary]="!vecino.activo">
+                  {{ vecino.activo ? 'Activo' : 'Inactivo' }}
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
 </div>
