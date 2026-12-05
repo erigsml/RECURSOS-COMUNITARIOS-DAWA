@@ -4,6 +4,9 @@
       <h2 class="titulo-seccion mb-1">Gestión de vecinos</h2>
       <p class="text-muted mb-0">Registra y administra la información de los residentes de la comunidad.</p>
     </div>
+    <button class="btn btn-primary" type="button" (click)="openNew()">
+      <i class="fa-solid fa-plus me-2"></i>Nuevo vecino
+    </button>
   </div>
 
   <app-alerta [tipo]="tipoMensaje()" [mensaje]="mensaje()" (cerrar)="mensaje.set('')" />
@@ -33,6 +36,7 @@
             <th>Contacto</th>
             <th>Dirección</th>
             <th>Estado</th>
+            <th class="text-end">Acciones</th>
           </tr>
         </thead>
         <tbody>
@@ -55,10 +59,112 @@
                   {{ vecino.activo ? 'Activo' : 'Inactivo' }}
                 </span>
               </td>
+              <td class="text-end text-nowrap">
+                <button class="btn btn-sm btn-outline-primary" type="button" title="Editar" (click)="openEdit(vecino)">
+                  <i class="fa-solid fa-pen"></i>
+                </button>
+              </td>
             </tr>
           }
         </tbody>
       </table>
     </div>
   }
+</div>
+
+<!-- MODAL de Bootstrap: formulario para crear y editar -->
+<div class="modal fade" id="vecinoModal" tabindex="-1" aria-labelledby="titulo-form" aria-hidden="true" #vecinoModalRef>
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <!--[formGroup]: conecta el formulario HTML con el FormGroup-->
+      <form [formGroup]="formVecino" (ngSubmit)="save()">
+        <div class="modal-header">
+          <h5 class="modal-title titulo-seccion mb-0" id="titulo-form">
+            {{ editingId ? 'Editar vecino' : 'Registrar vecino' }}
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="row g-3">
+            <!-- NOMBRES -->
+            <div class="col-12">
+              <label class="form-label" for="nombres">Nombres completos</label>
+              <input id="nombres" class="form-control" formControlName="nombres" placeholder="Ej. María Fernanda Torres" />
+              @if (formVecino.get('nombres')?.invalid && formVecino.get('nombres')?.touched) {
+                <small class="error-campo">El nombre es obligatorio (mínimo 3 caracteres).</small>
+              }
+            </div>
+
+            <!-- CÉDULA -->
+            <div class="col-md-6">
+              <label class="form-label" for="cedula">Cédula</label>
+              <input id="cedula" class="form-control" formControlName="cedula" maxlength="10" inputmode="numeric" placeholder="Ej. 0912345678" />
+              @if (formVecino.get('cedula')?.invalid && formVecino.get('cedula')?.touched) {
+                <small class="error-campo">
+                  {{ formVecino.get('cedula')?.hasError('cedulaRepetida') ? 'Ya existe un vecino con esa cédula.' : 'Ingrese una cédula de 10 dígitos.' }}
+                </small>
+              }
+            </div>
+
+            <!-- TELÉFONO -->
+            <div class="col-md-6">
+              <label class="form-label" for="telefono">Teléfono</label>
+              <input id="telefono" class="form-control" formControlName="telefono" maxlength="10" inputmode="numeric" placeholder="Ej. 0991234567" />
+              @if (formVecino.get('telefono')?.invalid && formVecino.get('telefono')?.touched) {
+                <small class="error-campo">Ingrese un teléfono válido (7 a 10 dígitos).</small>
+              }
+            </div>
+
+            <!-- MANZANA SELECT -->
+            <div class="col-md-6">
+              <label class="form-label" for="manzana">Manzana</label>
+              <select id="manzana" class="form-select" formControlName="manzana">
+                <option value="" disabled>Seleccione una manzana</option>
+                @for (mz of manzanas; track mz) {
+                  <option [value]="mz">Manzana {{ mz }}</option>
+                }
+              </select>
+              @if (formVecino.get('manzana')?.invalid && formVecino.get('manzana')?.touched) {
+                <small class="error-campo">Seleccione la manzana.</small>
+              }
+            </div>
+
+            <!-- VILLA -->
+            <div class="col-md-6">
+              <label class="form-label" for="villa">Villa</label>
+              <input id="villa" class="form-control" formControlName="villa" maxlength="3" inputmode="numeric" placeholder="Ej. 12" />
+              @if (formVecino.get('villa')?.invalid && formVecino.get('villa')?.touched) {
+                <small class="error-campo">Ingrese el número de villa (solo números).</small>
+              }
+            </div>
+
+            <!-- EMAIL -->
+            <div class="col-12">
+              <label class="form-label" for="email">Correo electrónico</label>
+              <input id="email" type="email" class="form-control" formControlName="email" placeholder="correo@ejemplo.com" />
+              @if (formVecino.get('email')?.invalid && formVecino.get('email')?.touched) {
+                <small class="error-campo">Ingrese un correo válido.</small>
+              }
+            </div>
+
+            <!-- ACTIVO CHECKBOX -->
+            <div class="col-12">
+              <div class="form-check form-switch">
+                <input id="activo" class="form-check-input" type="checkbox" role="switch" formControlName="activo" />
+                <label class="form-check-label" for="activo">Vecino activo (puede reservar recursos)</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-outline-secondary" type="button" (click)="modalRef.hide()">Cancelar</button>
+          <button class="btn btn-primary" type="submit">
+            {{ editingId ? 'Guardar cambios' : 'Registrar vecino' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
 </div>
