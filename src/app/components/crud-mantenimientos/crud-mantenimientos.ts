@@ -1,23 +1,28 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
-import { Mantenimiento } from '../../models/Mantenimiento';
+import { AfterViewInit, Component, computed, ElementRef, inject, OnDestroy, OnInit, signal, ViewChild } from '@angular/core';
+import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
+import { Mantenimiento, TipoMantenimiento } from '../../models/Mantenimiento';
 import { Recurso } from '../../models/Recurso';
 import { MantenimientosJson } from '../../services/mantenimientos-json';
 import { RecursosJson } from '../../services/recursos-json';
 import { Alerta } from '../shared/alerta/alerta';
 import { Buscador } from '../shared/buscador/buscador';
 
+//existe una variable llamada bootstrap en tiempo de ejecución (bootstrap.bundle.min.js en index.html)
+declare const bootstrap: any;
+
 //Mantenimientos
-//Fase 1: listado y búsqueda
+//Fase 1: listado y búsqueda. Fase 2: formulario en modal para registrar.
 @Component({
-  imports: [CurrencyPipe, DatePipe, Alerta, Buscador],
+  imports: [ReactiveFormsModule, CurrencyPipe, DatePipe, Alerta, Buscador],
   selector: 'app-crud-mantenimientos',
   styleUrl: './crud-mantenimientos.css',
   templateUrl: './crud-mantenimientos.html',
 })
-export class CrudMantenimientos implements OnInit {
+export class CrudMantenimientos implements OnInit, AfterViewInit, OnDestroy {
   private miservicio = inject(MantenimientosJson);
   private recursosServicio = inject(RecursosJson);
+  private formBuilder = inject(FormBuilder);
 
   //Signals (estado)
   mantenimientos = signal<Mantenimiento[]>([]);
@@ -51,9 +56,55 @@ export class CrudMantenimientos implements OnInit {
   pendientes = computed(() => this.mantenimientos().filter((m) => !m.resuelto).length);
   costoTotal = computed(() => this.mantenimientos().reduce((suma, m) => suma + m.costo, 0));
 
+  //variables para manejo de formulario y ventana modal
+  formMantenimiento!: FormGroup;
+  tipos: TipoMantenimiento[] = ['Preventivo', 'Correctivo'];
+  fechaMinima = '2020-01-01';
+  errorForm = signal(''); //errores que se muestran dentro del modal
+  guardando = signal(false); //evita registrar dos veces con doble clic
+  modalRef: any; //representa a la ventana modal del formulario
+
+  @ViewChild('mantenimientoModalRef') modalElement!: ElementRef;
+
   ngOnInit(): void {
+    this.initForm();
     this.cargarRecursos();
     this.cargarMantenimientos();
+  }
+
+  ngAfterViewInit(): void {
+    //le decimos a bootstrap que cree la ventana modal en base al div #mantenimientoModalRef
+    this.modalRef = new bootstrap.Modal(this.modalElement.nativeElement);
+  }
+
+  ngOnDestroy(): void {
+    this.modalRef?.dispose();
+  }
+
+  initForm() {
+    this.formMantenimiento = this.formBuilder.group({
+      recursoId: ['', Validators.required], //select
+      fecha: ['', [Validators.required, this.fechaValida.bind(this)]], //campo de tipo fecha
+      tipo: ['Preventivo', Validators.required], //radios
+      descripcion: ['', [Validators.required, Validators.minLength(5), Validators.maxLength(200), this.sinEspacios]], //área de texto
+      costo: [null, [Validators.required, Validators.min(0), Validators.max(10000)]], //campo de tipo number
+      resuelto: [false], //check
+    });
+  }
+
+  //la fecha no puede ser anterior a la fecha mínima
+  private fechaValida(control: AbstractControl): ValidationErrors | null {
+    return control.value && control.value < this.fechaMinima ? { fechaMinima: true } : null;
+  }
+
+  //no permite una descripción que sean solo espacios en blanco
+  private sinEspacios(control: AbstractControl): ValidationErrors | null {
+    return control.value && !control.value.trim() ? { soloEspacios: true } : null;
+  }
+
+  campoInvalido(campo: string): boolean {
+    const control = this.formMantenimiento.get(campo);
+    return !!control && control.invalid && control.touched;
   }
 
   cargarMantenimientos() {
@@ -80,6 +131,43 @@ export class CrudMantenimientos implements OnInit {
   //texto que envía el buscador reutilizable
   search(texto: string) {
     this.filtro.set(texto);
+  }
+
+  //abrir form de nuevo mantenimiento
+  openNew() {
+    this.errorForm.set('');
+    this.formMantenimiento.reset({ recursoId: '', fecha: '', tipo: 'Preventivo', descripcion: '', costo: null, resuelto: false });
+    this.modalRef.show();
+  }
+
+  //guardar mantenimiento nuevo
+  save() {
+    if (this.formMantenimiento.invalid) {
+      this.formMantenimiento.markAllAsTouched(); //para que aparezcan los mensajes de error
+      return;
+    }
+
+    const valores = this.formMantenimiento.value;
+    const data: Mantenimiento = {
+      ...valores,
+      descripcion: valores.descripcion.trim(),
+      costo: Number(valores.costo),
+    };
+
+    this.guardando.set(true);
+    this.errorForm.set('');
+    this.miservicio.addMantenimiento(data).subscribe({
+      next: () => {
+        this.guardando.set(false);
+        this.modalRef.hide();
+        this.mostrar('success', 'Mantenimiento registrado correctamente.');
+        this.cargarMantenimientos(); //recargar la lista
+      },
+      error: () => {
+        this.guardando.set(false);
+        this.errorForm.set('No se pudo registrar el mantenimiento. Intente nuevamente.');
+      },
+    });
   }
 
   mostrar(tipo: 'success' | 'danger', texto: string) {
