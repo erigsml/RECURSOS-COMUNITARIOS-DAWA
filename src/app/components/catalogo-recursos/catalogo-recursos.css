@@ -1,0 +1,8 @@
+.icono-recurso {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-primario-claro);
+  color: var(--color-primario);
+  font-size: 1.2rem;
+}
