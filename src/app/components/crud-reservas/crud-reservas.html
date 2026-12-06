@@ -1,3 +1,143 @@
 <div class="container py-4">
-  <h2 class="titulo-seccion">Reservas</h2>
+  <div class="d-flex justify-content-between align-items-center">
+    <h2 class="titulo-seccion">Reservas</h2>
+    <button class="btn btn-primary" (click)="openNew()">
+      <i class="fa-solid fa-plus me-1"></i>Nueva reserva
+    </button>
+  </div>
+
+  <app-alerta [tipo]="tipoMensaje()" [mensaje]="mensaje()" (cerrar)="mensaje.set('')" />
+
+  <app-buscador placeholder="Buscar por vecino, recurso, motivo o estado..." (buscar)="search($event)" />
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover align-middle tabla-crud">
+      <thead>
+        <tr>
+          <th>Vecino</th>
+          <th>Recurso</th>
+          <th>Fecha</th>
+          <th>Horario</th>
+          <th>Motivo</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (reserva of reservasFiltradas(); track reserva.id) {
+          <tr>
+            <td>{{ reserva.vecinoNombre }}</td>
+            <td>{{ reserva.recursoNombre }}</td>
+            <td>{{ reserva.fecha }}</td>
+            <td>{{ reserva.horaInicio }} - {{ reserva.horaFin }}</td>
+            <td>{{ reserva.motivo }}</td>
+            <td><span class="badge {{ colorEstado(reserva.estado) }}">{{ reserva.estado }}</span></td>
+            <td class="text-nowrap">
+              <button class="btn btn-outline-primary btn-sm me-2" (click)="openEdit(reserva)">
+                <i class="fa-solid fa-edit"></i> Editar
+              </button>
+              <button class="btn btn-outline-danger btn-sm" (click)="delete(reserva)">
+                <i class="fa-solid fa-trash"></i> Eliminar
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="7" class="text-center text-muted">No hay reservas para mostrar</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal fade" id="reservaModal" tabindex="-1" #reservaModalRef>
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ editingId ? 'Editar reserva' : 'Nueva reserva' }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <form [formGroup]="formReserva" (submit)="save()">
+        <div class="modal-body">
+          <app-alerta tipo="danger" [mensaje]="errorForm()" (cerrar)="errorForm.set('')" />
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Vecino</label>
+              <select class="form-select" formControlName="vecinoId" [class.is-invalid]="campoInvalido('vecinoId')">
+                <option value="">Seleccione...</option>
+                @for (v of vecinos(); track v.id) {
+                  <option [value]="v.id">{{ v.nombres }}{{ v.activo ? '' : ' (inactivo)' }}</option>
+                }
+              </select>
+              @if (campoInvalido('vecinoId')) {
+                <div class="error-campo">Seleccione el vecino que reserva.</div>
+              }
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Recurso</label>
+              <select class="form-select" formControlName="recursoId" [class.is-invalid]="campoInvalido('recursoId')">
+                <option value="">Seleccione...</option>
+                @for (r of recursos(); track r.id) {
+                  <option [value]="r.id">{{ r.nombre }}{{ r.disponible ? '' : ' (no disponible)' }}</option>
+                }
+              </select>
+              @if (campoInvalido('recursoId')) {
+                <div class="error-campo">Seleccione el recurso a reservar.</div>
+              }
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Fecha</label>
+              <input type="date" class="form-control" formControlName="fecha" [min]="editingId ? '' : hoy" [class.is-invalid]="campoInvalido('fecha')" />
+              @if (campoInvalido('fecha')) {
+                <div class="error-campo">La fecha es obligatoria.</div>
+              }
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Hora de inicio</label>
+              <input type="time" class="form-control" formControlName="horaInicio" [class.is-invalid]="campoInvalido('horaInicio')" />
+              @if (campoInvalido('horaInicio')) {
+                <div class="error-campo">La hora de inicio es obligatoria.</div>
+              }
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Hora de fin</label>
+              <input type="time" class="form-control" formControlName="horaFin" [class.is-invalid]="campoInvalido('horaFin')" />
+              @if (campoInvalido('horaFin')) {
+                <div class="error-campo">La hora de fin es obligatoria.</div>
+              }
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Motivo</label>
+            <textarea class="form-control" rows="2" formControlName="motivo" [class.is-invalid]="campoInvalido('motivo')"></textarea>
+            @if (campoInvalido('motivo')) {
+              <div class="error-campo">El motivo es obligatorio, de 5 a 100 caracteres.</div>
+            }
+          </div>
+
+          <label class="form-label">Estado</label>
+          <div class="mb-2 d-flex flex-wrap gap-3">
+            @for (e of estados; track $index) {
+              <div class="form-check">
+                <input class="form-check-input" type="radio" [id]="'estado' + e" [value]="e" formControlName="estado" />
+                <label class="form-check-label" [for]="'estado' + e">{{ e }}</label>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-primary" type="submit">Guardar</button>
+          <button class="btn btn-secondary" type="button" (click)="modalRef.hide()">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
 </div>

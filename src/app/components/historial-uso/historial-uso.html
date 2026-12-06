@@ -1,3 +1,70 @@
 <div class="container py-4">
   <h2 class="titulo-seccion">Historial de uso</h2>
+  <p class="text-muted">Reservas finalizadas de las instalaciones y herramientas de la comunidad.</p>
+
+  <app-alerta tipo="danger" [mensaje]="error()" (cerrar)="error.set('')" />
+
+  <div class="resumen mb-4">
+    @for (r of resumen(); track r.id) {
+      <mat-card appearance="outlined">
+        <mat-card-header>
+          <mat-card-title>
+            <i class="fa-solid {{ r.tipo == 'Instalación' ? 'fa-building' : 'fa-screwdriver-wrench' }} me-2"></i>{{ r.nombre }}
+          </mat-card-title>
+          <mat-card-subtitle>{{ r.tipo }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <p class="numero">{{ r.usos }} <span class="unidad">{{ r.usos == 1 ? 'uso' : 'usos' }}</span></p>
+          <p class="text-muted mb-0">{{ r.horas }} horas en total</p>
+        </mat-card-content>
+      </mat-card>
+    }
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 mb-3">
+      <select class="form-select" #combo (change)="seleccionarRecurso(combo)">
+        <option value="">Todos los recursos</option>
+        @for (r of recursos(); track r.id) {
+          <option [value]="r.id">{{ r.nombre }}</option>
+        }
+      </select>
+    </div>
+    <div class="col-md-8">
+      <app-buscador placeholder="Buscar por vecino, recurso o motivo..." (buscar)="search($event)" />
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover align-middle tabla-crud">
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Recurso</th>
+          <th>Vecino</th>
+          <th>Horario</th>
+          <th>Horas</th>
+          <th>Motivo</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of historialFiltrado(); track r.id) {
+          <tr>
+            <td>{{ r.fecha }}</td>
+            <td>{{ r.recursoNombre }}</td>
+            <td>{{ r.vecinoNombre }}</td>
+            <td>{{ r.horaInicio }} - {{ r.horaFin }}</td>
+            <td>{{ r.horas }}</td>
+            <td>{{ r.motivo }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="text-center text-muted">No hay usos registrados</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <p class="text-end text-muted">{{ historialFiltrado().length }} usos · {{ totalHoras() }} horas</p>
 </div>
