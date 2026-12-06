@@ -60,8 +60,11 @@
                 </span>
               </td>
               <td class="text-end text-nowrap">
-                <button class="btn btn-sm btn-outline-primary" type="button" title="Editar" (click)="openEdit(vecino)">
+                <button class="btn btn-sm btn-outline-primary me-1" type="button" title="Editar" (click)="openEdit(vecino)">
                   <i class="fa-solid fa-pen"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-danger" type="button" title="Eliminar" (click)="delete(vecino)">
+                  <i class="fa-solid fa-trash"></i>
                 </button>
               </td>
             </tr>
