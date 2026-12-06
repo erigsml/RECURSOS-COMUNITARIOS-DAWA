@@ -1,0 +1,13 @@
+/* Tarjetas del resumen (colores globales de styles.css) */
+.resumen {
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+  padding: 10px var(--espacio);
+  border-radius: var(--radio);
+  background-color: var(--color-primario-claro);
+  color: var(--color-primario);
+}
+.resumen strong {
+  font-size: 1.3rem;
+}
