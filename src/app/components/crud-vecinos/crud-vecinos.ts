@@ -63,7 +63,7 @@ export class CrudVecinos implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.modalRef?.dispose();
+    this.modalRef?.dispose?.();
   }
 
   initForm() {
