@@ -1,18 +1,20 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { AfterViewInit, Component, computed, ElementRef, inject, OnDestroy, OnInit, signal, ViewChild } from '@angular/core';
 import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
 import { Mantenimiento, TipoMantenimiento } from '../../models/Mantenimiento';
 import { Recurso } from '../../models/Recurso';
 import { MantenimientosJson } from '../../services/mantenimientos-json';
 import { RecursosJson } from '../../services/recursos-json';
 import { Alerta } from '../shared/alerta/alerta';
 import { Buscador } from '../shared/buscador/buscador';
+import { ConfirmDialog } from '../shared/confirm-dialog/confirm-dialog';
 
 //existe una variable llamada bootstrap en tiempo de ejecución (bootstrap.bundle.min.js en index.html)
 declare const bootstrap: any;
 
 //Mantenimientos
-//Fase 1: listado y búsqueda. Fase 2: formulario en modal para registrar. Fase 3: editar.
+//Listado, búsqueda, registro, edición y eliminación de mantenimientos
 @Component({
   imports: [ReactiveFormsModule, CurrencyPipe, DatePipe, Alerta, Buscador],
   selector: 'app-crud-mantenimientos',
@@ -23,6 +25,7 @@ export class CrudMantenimientos implements OnInit, AfterViewInit, OnDestroy {
   private miservicio = inject(MantenimientosJson);
   private recursosServicio = inject(RecursosJson);
   private formBuilder = inject(FormBuilder);
+  private dialog = inject(MatDialog);
 
   //Signals (estado)
   mantenimientos = signal<Mantenimiento[]>([]);
@@ -185,6 +188,30 @@ export class CrudMantenimientos implements OnInit, AfterViewInit, OnDestroy {
           editando ? 'No se pudo actualizar el mantenimiento. Intente nuevamente.' : 'No se pudo registrar el mantenimiento. Intente nuevamente.',
         );
       },
+    });
+  }
+
+  //eliminar mantenimiento, pidiendo confirmación con el componente reutilizable
+  delete(mantenimiento: { id?: string; recursoNombre: string; descripcion: string }) {
+    const ref = this.dialog.open(ConfirmDialog, {
+      data: {
+        titulo: 'Eliminar mantenimiento',
+        mensaje: `¿Está seguro de eliminar el mantenimiento de ${mantenimiento.recursoNombre} ("${mantenimiento.descripcion}")?`,
+        icono: 'delete',
+        textoAceptar: 'Eliminar',
+        textoCancelar: 'Cancelar',
+      },
+    });
+
+    ref.afterClosed().subscribe((confirmado) => {
+      if (!confirmado) return;
+      this.miservicio.deleteMantenimiento(mantenimiento.id!).subscribe({
+        next: () => {
+          this.mantenimientos.update((lista) => lista.filter((m) => m.id !== mantenimiento.id));
+          this.mostrar('success', 'Mantenimiento eliminado correctamente.');
+        },
+        error: () => this.mostrar('danger', 'No se pudo eliminar el mantenimiento. Intente nuevamente.'),
+      });
     });
   }
 
