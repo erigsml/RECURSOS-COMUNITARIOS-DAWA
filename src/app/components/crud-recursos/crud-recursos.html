@@ -1,5 +1,12 @@
 <div class="container py-4">
-  <h2 class="titulo-seccion">Gestión de recursos</h2>
+  <div class="d-flex justify-content-between align-items-center">
+    <h2 class="titulo-seccion">Gestión de recursos</h2>
+    <button class="btn btn-primary" (click)="openNew()">
+      <i class="fa-solid fa-plus me-1"></i>Nuevo recurso
+    </button>
+  </div>
+
+  <app-alerta [tipo]="tipoMensaje()" [mensaje]="mensaje()" (cerrar)="mensaje.set('')" />
 
   <app-buscador placeholder="Buscar recurso por nombre..." (buscar)="search($event)" />
 
@@ -16,6 +23,7 @@
             <th>Capacidad</th>
             <th>Garantía</th>
             <th>Estado</th>
+            <th>Acciones</th>
           </tr>
         </thead>
         <tbody>
@@ -33,10 +41,96 @@
                   <span class="badge text-bg-secondary">No disponible</span>
                 }
               </td>
+              <td class="text-nowrap">
+                <button class="btn btn-outline-primary btn-sm me-2" (click)="openEdit(recurso)">
+                  <i class="fa-solid fa-pen-to-square me-1"></i>Editar
+                </button>
+                <button class="btn btn-outline-danger btn-sm" (click)="delete(recurso)">
+                  <i class="fa-solid fa-trash me-1"></i>Eliminar
+                </button>
+              </td>
             </tr>
           }
         </tbody>
       </table>
     </div>
   }
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" tabindex="-1" #recursoModalRef>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ editingId ? 'Editar recurso' : 'Nuevo recurso' }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+
+      <form [formGroup]="formRecurso" (submit)="save()">
+        <div class="modal-body">
+          <app-alerta tipo="danger" [mensaje]="errorFormulario()" (cerrar)="errorFormulario.set('')" />
+
+          <div class="mb-3">
+            <label class="form-label" for="nombre">Nombre</label>
+            <input type="text" id="nombre" class="form-control" formControlName="nombre" />
+            @if (campoInvalido('nombre')) {
+              <small class="error-campo">El nombre es obligatorio (entre 3 y 60 caracteres)</small>
+            }
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="tipo">Tipo</label>
+            <select id="tipo" class="form-select" formControlName="tipo">
+              <option value="">Seleccione...</option>
+              @for (t of tipos; track t) {
+                <option [value]="t">{{ t }}</option>
+              }
+            </select>
+            @if (campoInvalido('tipo')) {
+              <small class="error-campo">Seleccione el tipo de recurso</small>
+            }
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="ubicacion">Ubicación</label>
+            <input type="text" id="ubicacion" class="form-control" formControlName="ubicacion" />
+            @if (campoInvalido('ubicacion')) {
+              <small class="error-campo">La ubicación es obligatoria (entre 3 y 80 caracteres)</small>
+            }
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="capacidad">Capacidad (personas o unidades)</label>
+            <input type="number" id="capacidad" class="form-control" formControlName="capacidad" />
+            @if (campoInvalido('capacidad')) {
+              <small class="error-campo">Ingrese un número entero entre 1 y 500</small>
+            }
+          </div>
+
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="checkbox" id="requiereGarantia" formControlName="requiereGarantia" />
+            <label class="form-check-label" for="requiereGarantia">Requiere garantía</label>
+          </div>
+
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="disponible" formControlName="disponible" />
+            <label class="form-check-label" for="disponible">Disponible</label>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="descripcion">Descripción</label>
+            <textarea id="descripcion" class="form-control" rows="3" formControlName="descripcion"></textarea>
+            @if (campoInvalido('descripcion')) {
+              <small class="error-campo">La descripción es obligatoria (entre 10 y 200 caracteres)</small>
+            }
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-primary" type="submit">Guardar</button>
+          <button class="btn btn-secondary" type="button" (click)="modalRef.hide()">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
 </div>
