@@ -12,7 +12,7 @@ import { Buscador } from '../shared/buscador/buscador';
 declare const bootstrap: any;
 
 //Mantenimientos
-//Fase 1: listado y búsqueda. Fase 2: formulario en modal para registrar.
+//Fase 1: listado y búsqueda. Fase 2: formulario en modal para registrar. Fase 3: editar.
 @Component({
   imports: [ReactiveFormsModule, CurrencyPipe, DatePipe, Alerta, Buscador],
   selector: 'app-crud-mantenimientos',
@@ -58,6 +58,7 @@ export class CrudMantenimientos implements OnInit, AfterViewInit, OnDestroy {
 
   //variables para manejo de formulario y ventana modal
   formMantenimiento!: FormGroup;
+  editingId: string | null = null; //null = nuevo mantenimiento; con valor = se está editando
   tipos: TipoMantenimiento[] = ['Preventivo', 'Correctivo'];
   fechaMinima = '2020-01-01';
   errorForm = signal(''); //errores que se muestran dentro del modal
@@ -135,12 +136,22 @@ export class CrudMantenimientos implements OnInit, AfterViewInit, OnDestroy {
 
   //abrir form de nuevo mantenimiento
   openNew() {
+    this.editingId = null;
     this.errorForm.set('');
     this.formMantenimiento.reset({ recursoId: '', fecha: '', tipo: 'Preventivo', descripcion: '', costo: null, resuelto: false });
     this.modalRef.show();
   }
 
-  //guardar mantenimiento nuevo
+  //abrir form de editar mantenimiento
+  openEdit(mantenimiento: Mantenimiento) {
+    this.editingId = mantenimiento.id ?? null;
+    this.errorForm.set('');
+    this.formMantenimiento.reset(); //limpia el estado "tocado" del formulario anterior
+    this.formMantenimiento.patchValue(mantenimiento); //carga los datos en los controles
+    this.modalRef.show();
+  }
+
+  //guardar mantenimiento (nuevo o editado)
   save() {
     if (this.formMantenimiento.invalid) {
       this.formMantenimiento.markAllAsTouched(); //para que aparezcan los mensajes de error
@@ -154,18 +165,25 @@ export class CrudMantenimientos implements OnInit, AfterViewInit, OnDestroy {
       costo: Number(valores.costo),
     };
 
+    const editando = this.editingId != null;
+    const peticion = editando
+      ? this.miservicio.updateMantenimiento({ ...data, id: this.editingId! })
+      : this.miservicio.addMantenimiento(data);
+
     this.guardando.set(true);
     this.errorForm.set('');
-    this.miservicio.addMantenimiento(data).subscribe({
+    peticion.subscribe({
       next: () => {
         this.guardando.set(false);
         this.modalRef.hide();
-        this.mostrar('success', 'Mantenimiento registrado correctamente.');
+        this.mostrar('success', editando ? 'Mantenimiento actualizado correctamente.' : 'Mantenimiento registrado correctamente.');
         this.cargarMantenimientos(); //recargar la lista
       },
       error: () => {
         this.guardando.set(false);
-        this.errorForm.set('No se pudo registrar el mantenimiento. Intente nuevamente.');
+        this.errorForm.set(
+          editando ? 'No se pudo actualizar el mantenimiento. Intente nuevamente.' : 'No se pudo registrar el mantenimiento. Intente nuevamente.',
+        );
       },
     });
   }
