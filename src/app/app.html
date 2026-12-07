@@ -1,35 +1,13 @@
-<nav class="navbar navbar-expand-lg navbar-dark barra">
-  <div class="container">
-    <a class="navbar-brand" routerLink="/inicio">
-      <i class="fa-solid fa-people-roof me-2"></i>Recursos Comunitarios
-    </a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="menu">
-      <ul class="navbar-nav ms-auto">
-        <li class="nav-item"><a class="nav-link" routerLink="/inicio" routerLinkActive="active">Inicio</a></li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Recursos</a>
-          <ul class="dropdown-menu">
-            <li><a class="dropdown-item" routerLink="/recursos/catalogo">Catálogo</a></li>
-            <li><a class="dropdown-item" routerLink="/recursos" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="active">Gestionar recursos</a></li>
-          </ul>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Reservas</a>
-          <ul class="dropdown-menu">
-            <li><a class="dropdown-item" routerLink="/reservas" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="active">Gestionar reservas</a></li>
-            <li><a class="dropdown-item" routerLink="/reservas/historial" routerLinkActive="active">Historial de uso</a></li>
-          </ul>
-        </li>
-        <li class="nav-item"><a class="nav-link" routerLink="/vecinos" routerLinkActive="active">Vecinos</a></li>
-        <li class="nav-item"><a class="nav-link" routerLink="/mantenimientos" routerLinkActive="active">Mantenimientos</a></li>
-      </ul>
-    </div>
-  </div>
+<h1>Recursos Comunitarios</h1>
+
+<nav class="main-nav">
+  <a routerLink="/inicio" routerLinkActive="active">Inicio</a>
+  <a routerLink="/recursos/catalogo" routerLinkActive="active">Catalogo</a>
+  <a routerLink="/recursos" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Recursos</a>
+  <a routerLink="/reservas" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Reservas</a>
+  <a routerLink="/reservas/historial" routerLinkActive="active">Historial</a>
+  <a routerLink="/vecinos" routerLinkActive="active">Vecinos</a>
+  <a routerLink="/mantenimientos" routerLinkActive="active">Mantenimientos</a>
 </nav>
 
-<main>
-  <router-outlet />
-</main>
+<router-outlet />

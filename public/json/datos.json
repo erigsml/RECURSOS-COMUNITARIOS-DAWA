@@ -104,52 +104,52 @@
   "vecinos": [
     {
       "id": "1",
-      "nombres": "María Fernanda Torres",
+      "nombres": "Daniel Alejandro Arias",
       "cedula": "0923456781",
       "manzana": "1",
       "villa": "12",
       "telefono": "0987654321",
-      "email": "maria.torres@correo.com",
+      "email": "daniel.arias@correo.com",
       "activo": true
     },
     {
       "id": "2",
-      "nombres": "Carlos Andrés Mendoza",
+      "nombres": "María Belén Cassiaux",
       "cedula": "0912345678",
       "manzana": "1",
       "villa": "5",
       "telefono": "0991234567",
-      "email": "carlos.mendoza@correo.com",
+      "email": "maria.cassiaux@correo.com",
       "activo": true
     },
     {
       "id": "3",
-      "nombres": "Lucía Beatriz Zambrano",
+      "nombres": "Ammy Gineth Franco",
       "cedula": "0934567812",
       "manzana": "2",
       "villa": "3",
       "telefono": "0978123456",
-      "email": "lucia.zambrano@correo.com",
+      "email": "ammy.franco@correo.com",
       "activo": true
     },
     {
       "id": "4",
-      "nombres": "José Luis Cedeño",
+      "nombres": "Erick Stalyn Murillo",
       "cedula": "0945678123",
       "manzana": "2",
       "villa": "18",
       "telefono": "0965432178",
-      "email": "jose.cedeño@correo.com",
+      "email": "erick.murillo@correo.com",
       "activo": true
     },
     {
       "id": "5",
-      "nombres": "Andrea Paola Vera",
+      "nombres": "Alex Fabricio Tumbaco",
       "cedula": "0956781234",
       "manzana": "3",
       "villa": "7",
       "telefono": "0954321876",
-      "email": "andrea.vera@correo.com",
+      "email": "alex.tumbaco@correo.com",
       "activo": true
     },
     {
@@ -185,14 +185,14 @@
   ],
   "reservas": [
     {
-      "id": "1",
-      "recursoId": "1",
       "vecinoId": "1",
+      "recursoId": "1",
       "fecha": "2026-11-14",
       "horaInicio": "14:00",
       "horaFin": "20:00",
       "motivo": "Cumpleaños familiar",
-      "estado": "Finalizada"
+      "estado": "Finalizada",
+      "id": "1"
     },
     {
       "id": "2",
@@ -292,7 +292,7 @@
       "fecha": "2026-11-25",
       "tipo": "Correctivo",
       "descripcion": "Cambio del compresor del aire acondicionado",
-      "costo": 350.0,
+      "costo": 350,
       "resuelto": false
     },
     {
@@ -310,7 +310,7 @@
       "fecha": "2026-10-10",
       "tipo": "Preventivo",
       "descripcion": "Revisión de luminarias y redes",
-      "costo": 80.0,
+      "costo": 80,
       "resuelto": true
     },
     {
@@ -319,7 +319,7 @@
       "fecha": "2026-10-28",
       "tipo": "Preventivo",
       "descripcion": "Cambio de aceite y afilado de cuchilla",
-      "costo": 25.0,
+      "costo": 25,
       "resuelto": true
     },
     {
@@ -328,8 +328,9 @@
       "fecha": "2026-09-15",
       "tipo": "Preventivo",
       "descripcion": "Pintura de paredes y limpieza de baños",
-      "costo": 220.0,
+      "costo": 220,
       "resuelto": true
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

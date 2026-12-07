@@ -1,18 +1,19 @@
 :root {
-  --color-primario: #0e6b73;
+  --color-primario: #3498db;
   --color-primario-claro: #e3f2f3;
   --color-acento: #f28c28;
   --color-texto-suave: #6c757d;
   --radio: 12px;
   --espacio: 16px;
 
-  --bs-primary: #0e6b73;
-  --bs-primary-rgb: 14, 107, 115;
+  --bs-primary: #3498db;
+  --bs-primary-rgb: 52, 152, 219;
   --bs-link-color: #0e6b73;
   --bs-link-hover-color: #0a4f55;
 }
 
 body {
+  background-color: #d8dfea !important;
   font-family: Roboto, 'Helvetica Neue', sans-serif;
 }
 
