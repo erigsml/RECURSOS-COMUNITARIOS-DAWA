@@ -1,6 +1,18 @@
-.barra {
-  background-color: var(--color-primario);
+h1 {
+  color: red;
+  margin: 10px;
 }
-main {
-  min-height: calc(100vh - 56px);
+.main-nav {
+  margin: 10px;
+}
+.main-nav a {
+  padding: 5px;
+  border-radius: 5px;
+  background-color: rgb(8, 137, 249);
+  margin-left: 5px;
+  text-decoration: none;
+  color: white;
+}
+.main-nav a.active {
+  background-color: rgb(69, 168, 254);
 }
